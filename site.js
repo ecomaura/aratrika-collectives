@@ -2,15 +2,13 @@
 const WA_NUMBER = "919999999999"; // country code + number, no + or spaces
 /* Artworks: add "img":"assets/art/file.jpg" once photos are ready */
 const ART = [
- {t:"Balakrishna with butter",k:"tanjore",s:'18 x 24 in',h:8},
- {t:"Lakshmi on the lotus",k:"tanjore",s:'24 x 30 in',h:350},
- {t:"Ganesha in gold",k:"tanjore",s:'12 x 15 in',h:210},
- {t:"Monsoon field",k:"acrylic",s:'30 x 40 in',h:195},
- {t:"Radha and Krishna",k:"tanjore",s:'20 x 28 in',h:340},
- {t:"Temple at dusk",k:"acrylic",s:'24 x 36 in',h:225},
- {t:"Saraswati with veena",k:"tanjore",s:'16 x 20 in',h:12},
- {t:"Indigo abstract",k:"acrylic",s:'36 x 48 in',h:215},
- {t:"Venkateswara",k:"tanjore",s:'24 x 36 in',h:355}
+ {t:"Sri Venkateswara on board",k:"tanjore",s:"",h:8,img:"assets/art/venkateswara-board.jpg"},
+ {t:"Shiva in colour",k:"acrylic",s:"",h:350,img:"assets/art/shiva-colour.jpg"},
+ {t:"Sri Venkateswara in teak frame",k:"tanjore",s:"",h:210,img:"assets/art/venkateswara-teak-frame.jpg"},
+ {t:"Horse in blue and gold",k:"acrylic",s:"",h:195,img:"assets/art/horse-blue-gold.jpg"},
+ {t:"Lily pond reflections",k:"acrylic",s:"",h:340,img:"assets/art/lily-pond.jpg"},
+ {t:"Dancer in terracotta",k:"acrylic",s:"",h:225,img:"assets/art/dancer-terracotta.jpg"},
+ {t:"Sri Venkateswara, framed",k:"tanjore",s:"",h:12,img:"assets/art/venkateswara-framed.jpg"}
 ];
 const P={
  whatsapp:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
@@ -46,8 +44,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')tog(false)});
 wp.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>window.open(wa(b.dataset.m),'_blank'));
 const send=()=>{const v=document.getElementById('wai').value.trim();window.open(wa(v||'Hello Aratrika Collectives'),'_blank')};
 document.getElementById('was').onclick=send;document.getElementById('wai').onkeydown=e=>{if(e.key==='Enter')send()};
-function fig(a){return `<figure data-k="${a.k}"><div class="arch" style="--h:${a.h}">${a.img?`<img src="${a.img}" alt="${a.t}">`:`<div>${yantra()}<span>Photograph coming soon</span></div>`}</div>
-<figcaption>${a.t}<small>${a.k=='tanjore'?'Tanjore with gold leaf':'Acrylic on canvas'}, ${a.s}</small></figcaption><button class="q" data-t="${a.t}">${ic('whatsapp')} Enquire</button></figure>`}
+function fig(a){return `<figure data-k="${a.k}"><div class="arch" style="--h:${a.h}">${a.img?`<img src="${a.img}" alt="${a.t}" loading="lazy">`:`<div>${yantra()}<span>Photograph coming soon</span></div>`}</div>
+<figcaption>${a.t}<small>${a.k=='tanjore'?'Tanjore with gold leaf':'Acrylic on canvas'}${a.s?', '+a.s:''}</small></figcaption><button class="q" data-t="${a.t}">${ic('whatsapp')} Enquire</button></figure>`}
 document.querySelectorAll('[data-art]').forEach(el=>{const n=+el.dataset.art||ART.length;el.innerHTML=ART.slice(0,n).map(fig).join('')});
 document.addEventListener('click',e=>{const q=e.target.closest('.q');if(q)window.open(wa(`Hello, I would like to know more about "${q.dataset.t}".`),'_blank')});
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x==c));
