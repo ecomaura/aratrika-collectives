@@ -27,7 +27,7 @@ function yantra(cls=''){let s='';const c=(x)=>`pathLength="1"`;
 const wa=(m)=>`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(m)}`;
 const page=location.pathname.split('/').pop()||'index.html';
 const links=[['index.html','Home'],['gallery.html','Collection'],['about.html','Our craft'],['contact.html','Commission']];
-document.querySelector('[data-header]').innerHTML=`<header><div class="wrap nav"><a class="brand" href="index.html">${yantra().replace('<svg','<svg style="fill:none;stroke:#c48a3c;stroke-width:1"')}<span>Aratrika<small>COLLECTIVES</small></span></a>
+document.querySelector('[data-header]').innerHTML=`<header><div class="wrap nav"><a class="brand" href="index.html">${yantra().replace('<svg','<svg style="fill:none;stroke:#b8782a;stroke-width:1"')}<span>Aratrika<small>COLLECTIVES</small></span></a>
 <button class="menu" aria-label="Menu" aria-expanded="false">${ic('menu')}</button><ul>${links.map(l=>`<li><a href="${l[0]}" ${page==l[0]?'aria-current="page"':''}>${l[1]}</a></li>`).join('')}</ul></div></header>`;
 const mb=document.querySelector('.menu'),ul=document.querySelector('.nav ul');
 mb.onclick=()=>{mb.setAttribute('aria-expanded',ul.classList.toggle('on'))};
