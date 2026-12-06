@@ -87,3 +87,6 @@ footer img{width:260px;border-radius:10px}
 @media(max-width:860px){.hero .wrap,.split,.craft{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.collage{margin:0 auto}
 .menu{display:block}.nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#fff;padding:1rem 4vw;box-shadow:0 20px 30px #1c17331a}.nav ul.on{display:flex}}
 @media(prefers-reduced-motion:reduce){.yant *{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}.wa-panel,.btn{transition:none}}
+
+a.chip{text-decoration:none;display:inline-block}a.chip:hover{background:var(--ink);color:#fff}section[id]{scroll-margin-top:1rem}
+@media(max-width:860px){.nav ul{max-height:80vh;overflow:auto}}

@@ -26,12 +26,12 @@ function yantra(cls=''){let s='';const c=(x)=>`pathLength="1"`;
  return `<svg class="${cls}" viewBox="0 0 100 100" role="img" aria-label="Sri Yantra"><circle ${c()} cx="50" cy="50" r="48.5"/>${s}</svg>`}
 const wa=(m)=>`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(m)}`;
 const page=location.pathname.split('/').pop()||'index.html';
-const links=[['index.html','Home'],['gallery.html','Collection'],['about.html','Our craft'],['contact.html','Commission']];
+const links=[['index.html','Home'],['gallery.html','Gallery'],['process.html','Process'],['commissions.html','Commissions'],['courses.html','Courses'],['about.html','About'],['contact.html','Contact']];
 document.querySelector('[data-header]').innerHTML=`<header><div class="wrap nav"><a class="brand" href="index.html">${yantra().replace('<svg','<svg style="fill:none;stroke:#b8782a;stroke-width:1"')}<span>Aratrika<small>COLLECTIVES</small></span></a>
 <button class="menu" aria-label="Menu" aria-expanded="false">${ic('menu')}</button><ul>${links.map(l=>`<li><a href="${l[0]}" ${page==l[0]?'aria-current="page"':''}>${l[1]}</a></li>`).join('')}</ul></div></header>`;
 const mb=document.querySelector('.menu'),ul=document.querySelector('.nav ul');
 mb.onclick=()=>{mb.setAttribute('aria-expanded',ul.classList.toggle('on'))};
-document.querySelector('[data-footer]').innerHTML=`<footer><div class="wrap"><div><img src="assets/logo.png" alt="Aratrika Collectives logo"><p style="margin-top:1rem;max-width:34ch">Tanjore artworks and acrylic canvas paintings, made by hand and shipped framed and insured.</p></div>
+document.querySelector('[data-footer]').innerHTML=`<footer><div class="wrap"><div><img src="assets/logo.png" alt="Aratrika Collectives logo"><p style="margin-top:1rem;max-width:34ch">Sacred Strokes by Aarti. Tanjore paintings, contemporary acrylics and sculptural forms, made by hand.</p></div>
 <nav>${links.map(l=>`<a href="${l[0]}">${l[1]}</a>`).join('')}</nav><div><a href="${wa('Hello Aratrika Collectives')}" target="_blank" rel="noopener">${ic('whatsapp')} Chat on WhatsApp</a><p style="margin-top:1rem">&copy; 2026 Aratrika Collectives</p></div></div></footer>
 <div class="wa"><div class="wa-panel" id="wap" hidden role="dialog" aria-label="WhatsApp chat"><header><b>Aratrika Collectives</b><span>Usually replies within a few hours</span></header><div class="wa-body"><p>Namaste. What can we help you with?</p>
 ${['I would like to enquire about a painting','I want to commission a custom piece','Please share sizes and shipping details'].map(t=>`<button class="o" data-m="${t}">${t}</button>`).join('')}</div>
@@ -46,10 +46,9 @@ const send=()=>{const v=document.getElementById('wai').value.trim();window.open(
 document.getElementById('was').onclick=send;document.getElementById('wai').onkeydown=e=>{if(e.key==='Enter')send()};
 function fig(a){return `<figure data-k="${a.k}"><div class="arch" style="--h:${a.h}">${a.img?`<img src="${a.img}" alt="${a.t}" loading="lazy">`:`<div>${yantra()}<span>Photograph coming soon</span></div>`}</div>
 <figcaption>${a.t}<small>${a.k=='tanjore'?'Tanjore with gold leaf':'Acrylic on canvas'}${a.s?', '+a.s:''}</small></figcaption><button class="q" data-t="${a.t}">${ic('whatsapp')} Enquire</button></figure>`}
-document.querySelectorAll('[data-art]').forEach(el=>{const n=+el.dataset.art||ART.length;el.innerHTML=ART.slice(0,n).map(fig).join('')});
+document.querySelectorAll('[data-art]').forEach(el=>{const n=+el.dataset.art||ART.length;el.innerHTML=ART.filter(a=>!el.dataset.kind||a.k==el.dataset.kind).slice(0,n).map(fig).join('')});
 document.addEventListener('click',e=>{const q=e.target.closest('.q');if(q)window.open(wa(`Hello, I would like to know more about "${q.dataset.t}".`),'_blank')});
-document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x==c));
- document.querySelectorAll('.grid figure').forEach(f=>f.hidden=!(c.dataset.f=='all'||f.dataset.k==c.dataset.f))});
+const ef=document.getElementById('ef');if(ef)ef.onsubmit=e=>{e.preventDefault();const d=new FormData(ef);window.open(wa(`Hello, I am ${d.get('n')}.\nMy inquiry is about: ${d.get('w')}.\n${d.get('m')||''}`),'_blank')};
 const cf=document.getElementById('cf');if(cf)cf.onsubmit=e=>{e.preventDefault();const d=new FormData(cf);
  window.open(wa(`Hello, I am ${d.get('n')}.\nI am interested in: ${d.get('w')}.\nApprox. size: ${d.get('s')||'not decided'}.\n${d.get('m')||''}`),'_blank')};
 
