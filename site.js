@@ -1,15 +1,7 @@
 /* ===== EDIT THESE ===== */
 const WA_NUMBER = "919999999999"; // country code + number, no + or spaces
-/* Artworks: add "img":"assets/art/file.jpg" once photos are ready */
-const ART = [
- {t:"Sri Venkateswara on board",k:"tanjore",s:"",h:8,img:"assets/art/venkateswara-board.jpg"},
- {t:"Shiva in colour",k:"acrylic",s:"",h:350,img:"assets/art/shiva-colour.jpg"},
- {t:"Sri Venkateswara in teak frame",k:"tanjore",s:"",h:210,img:"assets/art/venkateswara-teak-frame.jpg"},
- {t:"Horse in blue and gold",k:"acrylic",s:"",h:195,img:"assets/art/horse-blue-gold.jpg"},
- {t:"Lily pond reflections",k:"acrylic",s:"",h:340,img:"assets/art/lily-pond.jpg"},
- {t:"Dancer in terracotta",k:"acrylic",s:"",h:225,img:"assets/art/dancer-terracotta.jpg"},
- {t:"Sri Venkateswara, framed",k:"tanjore",s:"",h:12,img:"assets/art/venkateswara-framed.jpg"}
-];
+/* Artworks live in data/products.json. Edit them at admin.html */
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const P={
  whatsapp:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',
@@ -44,9 +36,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')tog(false)});
 wp.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>window.open(wa(b.dataset.m),'_blank'));
 const send=()=>{const v=document.getElementById('wai').value.trim();window.open(wa(v||'Hello Aratrika Collectives'),'_blank')};
 document.getElementById('was').onclick=send;document.getElementById('wai').onkeydown=e=>{if(e.key==='Enter')send()};
-function fig(a){return `<figure data-k="${a.k}"><div class="arch" style="--h:${a.h}">${a.img?`<img src="${a.img}" alt="${a.t}" loading="lazy">`:`<div>${yantra()}<span>Photograph coming soon</span></div>`}</div>
-<figcaption>${a.t}<small>${a.k=='tanjore'?'Tanjore with gold leaf':'Acrylic on canvas'}${a.s?', '+a.s:''}</small></figcaption><button class="q" data-t="${a.t}">${ic('whatsapp')} Enquire</button></figure>`}
-document.querySelectorAll('[data-art]').forEach(el=>{const n=+el.dataset.art||ART.length;el.innerHTML=ART.filter(a=>!el.dataset.kind||a.k==el.dataset.kind).slice(0,n).map(fig).join('')});
+function fig(a){const t=esc(a.t);return `<figure data-k="${esc(a.k)}"><div class="arch" style="--h:${+a.h||30}">${a.img?`<img src="${esc(a.img)}" alt="${t}" loading="lazy">`:`<div>${yantra()}<span>Photograph coming soon</span></div>`}</div>
+<figcaption>${t}<small>${a.k=='tanjore'?'Tanjore with gold leaf':'Acrylic on canvas'}${a.s?', '+esc(a.s):''}${a.price?'<br>'+esc(a.price):''}</small></figcaption><button class="q" data-t="${t}">${ic('whatsapp')} Enquire</button></figure>`}
+const slots=document.querySelectorAll('[data-art]');
+if(slots.length)fetch('data/products.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(ART=>{
+ slots.forEach(el=>{const n=+el.dataset.art||ART.length;el.innerHTML=ART.filter(a=>!el.dataset.kind||a.k==el.dataset.kind).slice(0,n).map(fig).join('')});
+ if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}).catch(()=>slots.forEach(el=>el.innerHTML='<p>The artworks could not load. Please refresh the page.</p>'));
 document.addEventListener('click',e=>{const q=e.target.closest('.q');if(q)window.open(wa(`Hello, I would like to know more about "${q.dataset.t}".`),'_blank')});
 const ef=document.getElementById('ef');if(ef)ef.onsubmit=e=>{e.preventDefault();const d=new FormData(ef);window.open(wa(`Hello, I am ${d.get('n')}.\nMy inquiry is about: ${d.get('w')}.\n${d.get('m')||''}`),'_blank')};
 const cf=document.getElementById('cf');if(cf)cf.onsubmit=e=>{e.preventDefault();const d=new FormData(cf);

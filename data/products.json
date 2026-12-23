@@ -1,0 +1,65 @@
+[
+ {
+  "id": "venkateswara-board",
+  "t": "Sri Venkateswara on board",
+  "k": "tanjore",
+  "s": "",
+  "price": "",
+  "h": 8,
+  "img": "assets/art/venkateswara-board.jpg"
+ },
+ {
+  "id": "shiva-colour",
+  "t": "Shiva in colour",
+  "k": "acrylic",
+  "s": "",
+  "price": "",
+  "h": 350,
+  "img": "assets/art/shiva-colour.jpg"
+ },
+ {
+  "id": "venkateswara-teak-frame",
+  "t": "Sri Venkateswara in teak frame",
+  "k": "tanjore",
+  "s": "",
+  "price": "",
+  "h": 210,
+  "img": "assets/art/venkateswara-teak-frame.jpg"
+ },
+ {
+  "id": "horse-blue-gold",
+  "t": "Horse in blue and gold",
+  "k": "acrylic",
+  "s": "",
+  "price": "",
+  "h": 195,
+  "img": "assets/art/horse-blue-gold.jpg"
+ },
+ {
+  "id": "lily-pond",
+  "t": "Lily pond reflections",
+  "k": "acrylic",
+  "s": "",
+  "price": "",
+  "h": 340,
+  "img": "assets/art/lily-pond.jpg"
+ },
+ {
+  "id": "dancer-terracotta",
+  "t": "Dancer in terracotta",
+  "k": "acrylic",
+  "s": "",
+  "price": "",
+  "h": 225,
+  "img": "assets/art/dancer-terracotta.jpg"
+ },
+ {
+  "id": "venkateswara-framed",
+  "t": "Sri Venkateswara, framed",
+  "k": "tanjore",
+  "s": "",
+  "price": "",
+  "h": 12,
+  "img": "assets/art/venkateswara-framed.jpg"
+ }
+]
